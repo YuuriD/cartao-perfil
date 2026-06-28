@@ -5,8 +5,6 @@ void main() {
   runApp(const MyApp());
 }
 
-/// Widget raiz da aplicação que inicializa as configurações globais do aplicativo,
-/// incluindo o título, remoção da bandeira de debug e a definição do tema visual.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
@@ -16,7 +14,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Meu Perfil Profissional',
       theme: ThemeData(
-        // Define uma paleta de cores moderna com base em tons escuros e detalhes dourados
+
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.black,
           primary: Colors.black,
@@ -29,8 +27,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-/// Widget principal que serve como ponto de entrada para a área logada/visualização.
-/// Definido como [StatefulWidget] para gerenciar a troca dinâmica de telas do menu.
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
@@ -40,19 +36,16 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-/// Classe de estado que controla a navegação entre as diferentes seções do perfil.
 class _MyHomePageState extends State<MyHomePage> {
-  // Índice que armazena a aba ativa no momento
+  
   int _paginaAtual = 0;
 
-  // Lista imutável contendo as páginas disponíveis na navegação
   final List<Widget> paginas = const [
     SobrePage(),
     FormacaoPage(),
     ContatoPage(),
   ];
 
-  /// Atualiza o estado interno da aplicação modificando a página exibida na tela.
   void selecionarPagina(int indice) {
     setState(() {
       _paginaAtual = indice;
@@ -76,7 +69,6 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
         centerTitle: true,
       ),
-      // Menu lateral estruturado para navegação secundária ou alternativa
       drawer: Drawer(
         backgroundColor: const Color(0xFFF8FAFC),
         child: ListView(
@@ -108,7 +100,7 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
               onTap: () {
                 selecionarPagina(0);
-                Navigator.pop(context); // Fecha o Drawer após a seleção
+                Navigator.pop(context); 
               },
             ),
             ListTile(
@@ -137,7 +129,6 @@ class _MyHomePageState extends State<MyHomePage> {
         ),
       ),
       body: paginas[_paginaAtual],
-      // Barra de navegação inferior sincronizada com o índice da página ativa
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _paginaAtual,
         onTap: selecionarPagina,
@@ -167,7 +158,6 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 }
 
-/// Seção estática responsável por exibir os dados pessoais e biografia resumida.
 class SobrePage extends StatelessWidget {
   const SobrePage({super.key});
 
@@ -205,7 +195,6 @@ class SobrePage extends StatelessWidget {
   }
 }
 
-/// Seção responsável por detalhar o histórico educacional e competências técnicas.
 class FormacaoPage extends StatelessWidget {
   const FormacaoPage({super.key});
 
@@ -259,7 +248,6 @@ class FormacaoPage extends StatelessWidget {
   }
 }
 
-/// Seção destinada à exibição dos canais externos de comunicação e links de portfólio.
 class ContatoPage extends StatelessWidget {
   const ContatoPage({super.key});
 
@@ -306,11 +294,6 @@ class ContatoPage extends StatelessWidget {
   }
 }
 
-/// Componente visual customizável criado para padronizar e organizar linhas de informação.
-///
-/// Recebe um [IconData] para representação visual, um rótulo textual [label] e o
-/// valor correspondente [value] a ser exibido. Utiliza dimensionamento fixo interno
-/// para garantir o alinhamento vertical simétrico das colunas de dados na interface.
 Widget _buildInforow(IconData icon, String label, String value) {
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 8.0),
